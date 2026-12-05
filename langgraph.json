@@ -1,0 +1,5 @@
+{
+  "dependencies": ["."],
+  "graphs": { "procurement-co-worker": "./src/najd_agent/agent.py:make_graph" },
+  "env": ".env"
+}

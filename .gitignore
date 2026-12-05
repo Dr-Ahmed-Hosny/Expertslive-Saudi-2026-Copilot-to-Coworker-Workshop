@@ -1,0 +1,9 @@
+najd_agent.egg-info
+.vscode
+.env
+.venv/
+__pycache__/
+*.pyc
+data/purchase_requests.json
+.langgraph_api/
+.DS_Store

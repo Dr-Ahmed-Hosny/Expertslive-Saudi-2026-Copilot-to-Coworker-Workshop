@@ -1,0 +1,24 @@
+[project]
+name = "najd-agent"
+version = "0.5.0"
+description = "From Copilot to Co-Worker: workshop demo from Experts Live Saudi 2026 (LangChain, LangGraph, LangSmith, GitHub)"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain>=1.5.2",
+    "langchain-openai>=1.8.5",
+    "langgraph>=1.2.24",
+    "langsmith>=0.16.2",
+    "numpy>=2.4.6",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
