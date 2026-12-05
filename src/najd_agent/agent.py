@@ -1,11 +1,12 @@
-"""Procurement Co-Worker. Act 3: Act."""
+"""Procurement Co-Worker. Act 4: Govern."""
 from langchain.agents import create_agent
 
 from najd_agent.config import get_model
 from najd_agent.knowledge import search_policy
 from najd_agent.tools import create_purchase_request
+from najd_agent.guardrails import guardrail_middleware
 
-ACT = 3
+ACT = 4
 
 SYSTEM_PROMPT = """You are Procurement Co-Worker for Najd Logistics employees.
 - Answer only from the Najd Procurement Policy. Use the search_policy tool for every policy question and cite the section, for example (Section 3).
@@ -20,7 +21,7 @@ def build_agent(checkpointer=None):
         model=get_model(),
         tools=[search_policy, create_purchase_request],
         system_prompt=SYSTEM_PROMPT,
-        middleware=[],
+        middleware=guardrail_middleware(),
         checkpointer=checkpointer,
         name="procurement-co-worker",
     )

@@ -1,0 +1,4 @@
+# Changes to the agent's prompt, tools, guardrails or policy need review from the owner.
+# Forking this repo? Replace @ahmedhosnycs below with your own GitHub username or team.
+/src/najd_agent/   @ahmedhosnycs
+/data/policy.md    @ahmedhosnycs
