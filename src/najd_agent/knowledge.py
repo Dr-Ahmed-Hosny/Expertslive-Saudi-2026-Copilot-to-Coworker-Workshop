@@ -43,5 +43,5 @@ def get_store(embeddings=None) -> InMemoryVectorStore:
 def search_policy(query: str) -> str:
     """Search the Najd Procurement Policy. Use it for every policy question.
     Returns matching policy sections with their section titles for citation."""
-    hits = get_store().similarity_search(query, k=3)
+    hits = get_store().similarity_search(query, k=4)  # k=3 missed Section 5 in the first eval run
     return "\n\n".join(f"[{d.metadata['section']}]\n{d.page_content}" for d in hits)

@@ -1,4 +1,4 @@
-"""Procurement Co-Worker. Act 4: Govern."""
+"""Procurement Co-Worker. Act 5: Measure (agent unchanged; see evals/ and .github/)."""
 from langchain.agents import create_agent
 
 from najd_agent.config import get_model
@@ -6,7 +6,7 @@ from najd_agent.knowledge import search_policy
 from najd_agent.tools import create_purchase_request
 from najd_agent.guardrails import guardrail_middleware
 
-ACT = 4
+ACT = 5
 
 SYSTEM_PROMPT = """You are Procurement Co-Worker for Najd Logistics employees.
 - Answer only from the Najd Procurement Policy. Use the search_policy tool for every policy question and cite the section, for example (Section 3).

@@ -1,0 +1,38 @@
+name: agent-evals
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -e .
+      - run: pytest -q
+
+  evals:
+    needs: tests
+    runs-on: ubuntu-latest
+    env:
+      LLM_PROVIDER: openai
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+      LANGSMITH_TRACING: "true"
+      LANGSMITH_PROJECT: najd-procurement-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -e .
+      - name: Run LangSmith evals (merge is blocked if the pass rate drops)
+        run: |
+          if [ -z "$OPENAI_API_KEY" ] || [ -z "$LANGSMITH_API_KEY" ]; then
+            echo "Secrets not set; skipping evals."; exit 0
+          fi
+          python evals/run_evals.py
